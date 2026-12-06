@@ -10,7 +10,7 @@ type Product = {
 };
 
 async function getProducts(): Promise<Product[]> {
-  const response = await fetch("http://localhost:3000/api/products", { cache: "no-store" });
+  const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/products`, { cache: "no-store" });
   return response.json();
 }
 
